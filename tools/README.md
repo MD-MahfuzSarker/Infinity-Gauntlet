@@ -1,3 +1,8 @@
+<!--
+  Infinity Gauntlet - Zero-Day Labs
+  Copyright (c) 2026 Digonto Roy Topu, Jihad Hasan, and Mahfuz Sarker Mahi
+  All Rights Reserved. Unauthorized use, copying, or distribution is prohibited.
+-->
 # PentestOps tools
 
 The **baseline** and **scanning** tools are written in Java. The other tools are in Python.

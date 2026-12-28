@@ -1,3 +1,8 @@
+/*
+ * Infinity Gauntlet - Zero-Day Labs
+ * Copyright (c) 2026 Digonto Roy Topu, Jihad Hasan, and Mahfuz Sarker Mahi
+ * All Rights Reserved. Unauthorized use, copying, or distribution is prohibited.
+ */
 // Tools page. Kept in one function so its names never clash with script.js.
 (() => {
   const TOOLS = {

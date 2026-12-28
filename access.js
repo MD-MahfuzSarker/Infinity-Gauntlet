@@ -1,3 +1,8 @@
+/*
+ * Infinity Gauntlet - Zero-Day Labs
+ * Copyright (c) 2026 Digonto Roy Topu, Jihad Hasan, and Mahfuz Sarker Mahi
+ * All Rights Reserved. Unauthorized use, copying, or distribution is prohibited.
+ */
 // Admin portal: sign in with email + password, then use the dashboard to mint
 // single-use run keys. A key is copied to the Tools page, which submits it to run one scan.
 (() => {

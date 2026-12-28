@@ -1,3 +1,8 @@
+/*
+ * Infinity Gauntlet - Zero-Day Labs
+ * Copyright (c) 2026 Digonto Roy Topu, Jihad Hasan, and Mahfuz Sarker Mahi
+ * All Rights Reserved. Unauthorized use, copying, or distribution is prohibited.
+ */
 const root=document.documentElement;const toggle=document.getElementById("themeToggle");const icon=toggle.querySelector(".toggle-icon");const label=toggle.querySelector(".toggle-label");const menu=document.getElementById("menuToggle");const nav=document.getElementById("nav");
 function setTheme(theme){root.dataset.theme=theme;const day=theme==="day";icon.textContent=day?"☀":"☾";if(label)label.textContent=day?"Day":"Night";toggle.setAttribute("aria-label",day?"Switch to night mode":"Switch to day mode");document.querySelector('meta[name="theme-color"]').content=day?"#a8d8ea":"#080d20";try{localStorage.setItem("ig-theme",theme)}catch(e){}}
 let saved="night";try{saved=localStorage.getItem("ig-theme")||"night"}catch(e){}setTheme(saved);toggle.addEventListener("click",()=>setTheme(root.dataset.theme==="night"?"day":"night"));menu.addEventListener("click",()=>nav.classList.toggle("open"));nav.querySelectorAll("a").forEach(a=>a.addEventListener("click",()=>{nav.classList.remove("open");nav.querySelectorAll("a").forEach(x=>x.classList.remove("active"));a.classList.add("active")}));document.getElementById("year").textContent=new Date().getFullYear();
