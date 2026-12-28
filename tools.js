@@ -306,7 +306,7 @@
       document.body.classList.add("no-server");
       showCards(Object.keys(TOOLS).map(name => ({ name, ready: false })));
       const msg = $("pageMessage");
-      msg.innerHTML = "Static preview - browse the tool catalog below. To actually run a scan, download the project and start the local engine with <code>start.bat</code>.";
+      msg.innerHTML = "Static preview - browse the tool catalog below. To actually run a scan, Contact with the Admin Panel.";
       msg.hidden = false;
     });
 })();
