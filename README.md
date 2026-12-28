@@ -1,4 +1,4 @@
-# INFINITY GAUNTLET — Zero-Day Labs (Starter UI)
+# INFINITY GAUNTLET (Starter UI)
 
 This is the first frontend prototype based on the layout references and the Nocturne day/night concept.
 
