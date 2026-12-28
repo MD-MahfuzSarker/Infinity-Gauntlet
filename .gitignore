@@ -1,0 +1,39 @@
+# ==========================================================
+# Infinity Gauntlet - GitHub upload ignore list
+# ==========================================================
+
+# --- Local backend: NOT uploaded ---
+server.py
+*.bat
+
+# --- tools/ : upload OUR source code only ---
+# Keep:  tools/java-tools/, tools/python-tools/, tools/README.md
+# Exclude the large downloaded third-party engines & binaries
+# (GitHub rejects files > 100 MB; zap/bin alone are ~1.1 GB)
+tools/.venv/
+tools/bin/
+tools/zap/
+tools/sqlmap/
+tools/nmap/
+tools/commix/
+tools/nikto/
+tools/jwt_tool/
+
+# --- Binaries / build output / caches anywhere (safety net) ---
+*.exe
+*.dll
+*.jar
+*.class
+tools/java-tools/out/
+__pycache__/
+*.pyc
+.venv/
+
+# --- Secrets ---
+.env
+*.key
+
+# --- OS / editor junk ---
+Thumbs.db
+.DS_Store
+.vscode/

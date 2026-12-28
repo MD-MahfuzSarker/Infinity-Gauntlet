@@ -1,0 +1,2 @@
+# Needed by fuzz_anomaly. The other Python tools start external programs.
+requests>=2.31
