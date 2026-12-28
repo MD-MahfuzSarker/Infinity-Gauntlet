@@ -3,8 +3,20 @@
 (() => {
   const $ = id => document.getElementById(id);
   const STORE_TOKEN = "ig_session", STORE_EMAIL = "ig_email";
+  const STORE_ADMIN = "ig-admin";
+  // SHA-256 of "email:password" for the admin account (plaintext is never stored here).
+  // Lets the login work on a static host (GitHub Pages) where there is no server.
+  const ADMIN_HASH = "65ab7070f6815a80b3e860f61890bebc4adb4156d5e47b9e8244800a2a532d1d";
   let session = null;
   let lastKey = null;
+
+  async function sha256hex(s) {
+    const b = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(s));
+    return [...new Uint8Array(b)].map(x => x.toString(16).padStart(2, "0")).join("");
+  }
+  // Edit mode = card add/edit unlocked. Read by script.js on every page.
+  function setEditAdmin() { try { localStorage.setItem(STORE_ADMIN, "1"); } catch (e) {} document.body.classList.add("admin"); }
+  function clearEditAdmin() { try { localStorage.removeItem(STORE_ADMIN); } catch (e) {} document.body.classList.remove("admin"); }
 
   // Keep the admin signed in across reloads and page changes until they click Logout.
   function saveSession(token, email) {
@@ -50,14 +62,28 @@
       if (d.error) { setState($("loginState"), d.message); return; }
       session = d.token;
       saveSession(d.token, email);
+      setEditAdmin();
       $("pw").value = "";
       setState($("loginState"), "Logged in", true);
       showDashboard(email);
-    } catch (e) { setState($("loginState"), "Server not reachable."); }
+    } catch (e) {
+      // No server (e.g. GitHub Pages): verify the admin credentials in the browser.
+      const ok = (await sha256hex(email.toLowerCase() + ":" + pw)) === ADMIN_HASH;
+      if (ok) {
+        saveSession("", email);
+        setEditAdmin();
+        $("pw").value = "";
+        setState($("loginState"), "Logged in - edit mode on.", true);
+        showDashboard(email);
+      } else {
+        setState($("loginState"), "Server not reachable, and those are not the admin credentials.");
+      }
+    }
   }
 
   function doLogout() {
     clearSession();
+    clearEditAdmin();
     showLogin("Logged out.");
     $("email").value = "";
     $("pw").value = "";
@@ -119,8 +145,12 @@
     $("pw").disabled = true;
   } else {
     // Restore a previous login: stay signed in across reloads and page changes until Logout.
-    let token = null, email = null;
-    try { token = localStorage.getItem(STORE_TOKEN); email = localStorage.getItem(STORE_EMAIL); } catch (e) {}
-    if (token) { session = token; showDashboard(email || "admin"); }
+    let token = null, email = null, admin = null;
+    try { token = localStorage.getItem(STORE_TOKEN); email = localStorage.getItem(STORE_EMAIL); admin = localStorage.getItem(STORE_ADMIN); } catch (e) {}
+    if (admin === "1" || token) {
+      if (token) session = token;
+      document.body.classList.add("admin");
+      showDashboard(email || "admin");
+    }
   }
 })();

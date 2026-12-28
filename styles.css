@@ -939,3 +939,15 @@ body.dev-modal-open { overflow: hidden; }
 #teamMembers .dev-card:nth-child(2) { animation: devRise .45s ease .1s both, devFloat2 6.4s ease-in-out .75s infinite; }
 #teamMembers .dev-card:nth-child(3) { animation: devRise .45s ease .2s both, devFloat3 5.6s ease-in-out .95s infinite; }
 @media (prefers-reduced-motion: reduce) { #teamMembers .dev-card { animation: devRise .3s ease both; } }
+
+/* ===== Card add/edit only in admin (logged-in) mode ===== */
+[data-add] { display: none !important; }
+body.admin [data-add] { display: inline-block !important; }
+body.admin::after {
+    content: "EDIT MODE";
+    position: fixed; left: 14px; bottom: 12px; z-index: 1500;
+    font: bold 10px CourierPrime, monospace; letter-spacing: .12em;
+    color: var(--accent); background: var(--surface);
+    border: 1px solid var(--accent); border-radius: 6px; padding: 5px 9px;
+    pointer-events: none; opacity: .9;
+}
