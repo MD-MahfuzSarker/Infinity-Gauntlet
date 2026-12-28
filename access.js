@@ -57,6 +57,18 @@
     const pw = $("pw").value;
     if (!email || !pw) { setState($("loginState"), "Enter your email and password."); return; }
     setState($("loginState"), "Verifying…");
+    // 1) Verify the credentials in the browser (works on GitHub Pages and locally; needs HTTPS or localhost).
+    let ok = false;
+    try {
+      ok = (await sha256hex(email.toLowerCase() + ":" + pw)) === ADMIN_HASH;
+    } catch (e) {
+      setState($("loginState"), "This browser blocked secure login. Open the site over https://, not http://.");
+      return;
+    }
+    if (!ok) { setState($("loginState"), "Wrong email or password."); return; }
+    // 2) Credentials correct -> unlock edit mode everywhere.
+    //    If a local server is running too, also grab a session token (for run-key generation).
+    let token = "";
     try {
       const r = await fetch("api/login", {
         method: "POST",
@@ -64,26 +76,14 @@
         body: JSON.stringify({ email, password: pw })
       });
       const d = await r.json();
-      if (d.error) { setState($("loginState"), d.message); return; }
-      session = d.token;
-      saveSession(d.token, email);
-      setEditAdmin();
-      $("pw").value = "";
-      setState($("loginState"), "Logged in", true);
-      showDashboard(email);
-    } catch (e) {
-      // No server (e.g. GitHub Pages): verify the admin credentials in the browser.
-      const ok = (await sha256hex(email.toLowerCase() + ":" + pw)) === ADMIN_HASH;
-      if (ok) {
-        saveSession("", email);
-        setEditAdmin();
-        $("pw").value = "";
-        setState($("loginState"), "Logged in - edit mode on.", true);
-        showDashboard(email);
-      } else {
-        setState($("loginState"), "Server not reachable, and those are not the admin credentials.");
-      }
-    }
+      if (!d.error && d.token) token = d.token;
+    } catch (e) { /* no server (e.g. GitHub Pages) - that's fine */ }
+    session = token;
+    saveSession(token, email);
+    setEditAdmin();
+    $("pw").value = "";
+    setState($("loginState"), token ? "Logged in." : "Logged in - edit mode on.", true);
+    showDashboard(email);
   }
 
   function doLogout() {
