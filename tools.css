@@ -3,10 +3,8 @@
  * Copyright (c) 2026 Digonto Roy Topu, Jihad Hasan, and Mahfuz Sarker Mahi
  * All Rights Reserved. Unauthorized use, copying, or distribution is prohibited.
  */
-/* Tools page only. Colours, fonts and cards come from styles.css. */
-
 [hidden] { display: none !important; }
-main { font-variant-ligatures: none; }      /* keeps names such as "ffuf" readable */
+main { font-variant-ligatures: none; }
 
 .tools-top { padding-top: 150px; padding-bottom: 40px; }
 .tools-top h1 { font-size: clamp(38px, 5vw, 60px); margin: 18px 0; }
@@ -29,7 +27,6 @@ main { font-variant-ligatures: none; }      /* keeps names such as "ffuf" readab
 .access-note a { color: var(--accent); }
 @media (max-width: 760px) { .access-bar { grid-template-columns: 1fr; } }
 
-/* Admin login + dashboard */
 .login-fields { display: flex; flex-direction: column; gap: 10px; }
 .login-fields input { padding: 11px 13px; border: 1px solid var(--line); border-radius: 9px; background: var(--bg); color: var(--text); font: 14px CourierPrime, monospace; }
 .login-fields .btn { margin-top: 2px; padding: 11px 16px; }
@@ -103,8 +100,6 @@ html[data-theme="day"] .severity.candidate { --level: #5636a5; }
 }
 @media (max-width: 480px) { .tools-grid { grid-template-columns: 1fr; } }
 
-
-/* ===== No-server / GitHub static preview ===== */
 body.no-server #access,
 body.no-server #runArea { display: none !important; }
 body.no-server .tool-card { cursor: default; }

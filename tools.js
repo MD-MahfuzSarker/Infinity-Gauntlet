@@ -3,7 +3,6 @@
  * Copyright (c) 2026 Digonto Roy Topu, Jihad Hasan, and Mahfuz Sarker Mahi
  * All Rights Reserved. Unauthorized use, copying, or distribution is prohibited.
  */
-// Tools page. Kept in one function so its names never clash with script.js.
 (() => {
   const TOOLS = {
     safe_http_checks: {
@@ -133,13 +132,13 @@
   const make = (tag, className, text) => {
     const el = document.createElement(tag);
     if (className) el.className = className;
-    if (text !== undefined) el.textContent = text;      // textContent keeps scanned pages from adding HTML here
+    if (text !== undefined) el.textContent = text;
     return el;
   };
 
   let current = null;
   let running = false;
-  let activeKey = null;    // the single-use key submitted on this page
+  let activeKey = null;
   const ready = {};
 
   function updateButton() {
@@ -157,7 +156,7 @@
   }
 
   function submitKey() {
-    const k = $("keyIn").value.trim();   // keys are case-sensitive, do not alter them
+    const k = $("keyIn").value.trim();
     if (!k) return;
     activeKey = k;
     setLock();
@@ -192,7 +191,6 @@
     if (scroll) $("runArea").scrollIntoView();
   }
 
-  // Category order for the Tools catalog. Each tool's "kind" places it in a section.
   const CATEGORIES = ["Recon", "Content discovery", "Scanning", "Baseline", "Zero-day"];
 
   function makeCard(name) {
@@ -285,7 +283,7 @@
     }
     showResult(data);
     running = false;
-    // A key is single-use: clear it once the test actually ran (not when it never reached the server).
+
     if (data.error !== "busy" && data.error !== "offline") { activeKey = null; $("keyIn").value = ""; }
     setLock();
   });
@@ -294,7 +292,7 @@
     $("pageMessage").textContent = "The tools need the local server. Open start.bat in the website folder, then use the page it opens.";
     return;
   }
-  // Key lock: a key is minted on the Login & Key page and submitted here.
+
   $("unlockBtn").addEventListener("click", submitKey);
   $("keyIn").addEventListener("keydown", e => { if (e.key === "Enter") { e.preventDefault(); submitKey(); } });
   setLock();
@@ -302,7 +300,7 @@
   $("target").value = location.origin;
   fetch("api/tools").then(r => { if (!r.ok) throw new Error(); return r.json(); }).then(showCards)
     .catch(() => {
-      // No backend (e.g. hosted on GitHub Pages): show the tool catalog read-only.
+
       document.body.classList.add("no-server");
       showCards(Object.keys(TOOLS).map(name => ({ name, ready: false })));
       const msg = $("pageMessage");

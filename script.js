@@ -6,14 +6,12 @@
 const root=document.documentElement;const toggle=document.getElementById("themeToggle");const icon=toggle.querySelector(".toggle-icon");const label=toggle.querySelector(".toggle-label");const menu=document.getElementById("menuToggle");const nav=document.getElementById("nav");
 function setTheme(theme){root.dataset.theme=theme;const day=theme==="day";icon.textContent=day?"☀":"☾";if(label)label.textContent=day?"Day":"Night";toggle.setAttribute("aria-label",day?"Switch to night mode":"Switch to day mode");document.querySelector('meta[name="theme-color"]').content=day?"#a8d8ea":"#080d20";try{localStorage.setItem("ig-theme",theme)}catch(e){}}
 let saved="night";try{saved=localStorage.getItem("ig-theme")||"night"}catch(e){}setTheme(saved);toggle.addEventListener("click",()=>setTheme(root.dataset.theme==="night"?"day":"night"));menu.addEventListener("click",()=>nav.classList.toggle("open"));nav.querySelectorAll("a").forEach(a=>a.addEventListener("click",()=>{nav.classList.remove("open");nav.querySelectorAll("a").forEach(x=>x.classList.remove("active"));a.classList.add("active")}));document.getElementById("year").textContent=new Date().getFullYear();
-// Edit mode: card add/edit works only after admin login (set on the Login page).
+
 try{if(localStorage.getItem("ig-admin")==="1")document.body.classList.add("admin");}catch(e){}
 const copy={highlight:["New Research Finding","A new research highlight can be added here. Replace this sample text with verified information."],principle:["New Research Principle","Describe a research value or working principle here."],update:["New Research Update","Add a short summary of a research article, case study or technical report here."]};
 document.querySelectorAll("[data-add]").forEach(btn=>btn.addEventListener("click",()=>{if(!document.body.classList.contains("admin")){alert("Please log in as admin (Login page) to add cards.");return;}const type=btn.dataset.add;const title=prompt("Enter a title for the new "+type+" item:",copy[type][0]);if(!title)return;const description=prompt("Enter a short description:",copy[type][1]);if(description===null)return;let card;if(type==="update"){card=document.createElement("article");card.className="update-card";card.innerHTML=`<div class="update-visual visual-one"><span>NEW</span><div class="visual-lock">◈</div><small>RESEARCH UPDATE</small></div><div class="update-body"><div class="update-meta"><span>NEW ENTRY</span><span>JUST ADDED</span></div><h3></h3><p></p><a href="#contact" class="read-link">Read research <span>↗</span></a></div>`;card.querySelector("h3").textContent=title;card.querySelector("p").textContent=description;}else{card=document.createElement("article");card.className=type==="highlight"?"highlight-card":"principle-card";card.innerHTML=type==="highlight"?'<span class="card-index">NEW</span><span class="card-symbol">◈</span><h3></h3><p></p>':'<div class="principle-icon">✳</div><h3></h3><p></p>';card.querySelector("h3").textContent=title;card.querySelector("p").textContent=description;}document.getElementById(type==="highlight"?"highlightGrid":type==="principle"?"principleGrid":"updatesGrid").appendChild(card);}));
 const sections=[...document.querySelectorAll("main section[id]")];const observer=new IntersectionObserver(entries=>entries.forEach(entry=>{if(entry.isIntersecting){nav.querySelectorAll("a").forEach(a=>a.classList.toggle("active",a.getAttribute("href")==="#"+entry.target.id))}}),{rootMargin:"-35% 0px -55% 0px"});sections.forEach(s=>observer.observe(s));
 
-
-// Scroll Progress Indicator
 const scrollProgress = document.getElementById("scrollProgress");
 
 function updateScrollProgress() {
@@ -33,16 +31,12 @@ function updateScrollProgress() {
     }
 }
 
-// Update while scrolling
 window.addEventListener("scroll", updateScrollProgress, {
     passive: true
 });
 
-// Update when page loads
 updateScrollProgress();
 
-
-// About -> Developer Team floating modal
 (function () {
     const devBtn = document.getElementById("devTeamBtn");
     const devModal = document.getElementById("devModal");
@@ -66,7 +60,6 @@ updateScrollProgress();
     });
 })();
 
-// Mjolnir hit / impact effect on click
 (function () {
     const layer = document.createElement("div");
     layer.className = "hit-layer";
@@ -102,7 +95,6 @@ updateScrollProgress();
         }
     }
 
-    // Hammer cursor that follows the mouse and swings on click
     const curWrap = document.createElement("div");
     curWrap.className = "cursor-hammer";
     const curImg = document.createElement("img");
@@ -111,7 +103,7 @@ updateScrollProgress();
     curImg.alt = "";
     curWrap.appendChild(curImg);
     (document.body || document.documentElement).appendChild(curWrap);
-    document.documentElement.classList.add("has-fx-cursor"); // hides the native cursor
+    document.documentElement.classList.add("has-fx-cursor");
 
     let cx = window.innerWidth / 2, cy = window.innerHeight / 2;
     function placeCursor() { curWrap.style.transform = "translate(" + cx + "px," + cy + "px)"; }
@@ -127,22 +119,16 @@ updateScrollProgress();
     curWrap.addEventListener("animationend", () => curWrap.classList.remove("strike"));
 
     window.addEventListener("pointerdown", (e) => {
-        if (e.pointerType === "mouse" && e.button !== 0) return; // left click / touch only
+        if (e.pointerType === "mouse" && e.button !== 0) return;
         cx = e.clientX; cy = e.clientY;
         placeCursor();
         curWrap.style.opacity = "1";
         curWrap.classList.remove("strike");
-        void curWrap.offsetWidth;                 // restart the swing animation
-        curWrap.classList.add("strike");          // the cursor hammer swings & hits
-        setTimeout(() => spawnHit(cx, cy), 200);  // impact burst at the moment it lands
+        void curWrap.offsetWidth;
+        curWrap.classList.add("strike");
+        setTimeout(() => spawnHit(cx, cy), 200);
     }, { passive: true });
 })();
-
-
-/* ===== Merged from v2: Team toggle + Connect form ===== */
-/*  
-   TEAM CARD TOGGLE
-  */
 
 const teamIntroCard = document.getElementById("teamIntroCard");
 const teamMembers = document.getElementById("teamMembers");
@@ -164,11 +150,6 @@ if (teamIntroCard && teamMembers) {
     });
 
 }
-
-
-/*  
-   CONNECT FORM FUNCTIONALITY
-  */
 
 (function () {
 
